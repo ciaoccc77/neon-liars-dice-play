@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <!-- 主赛博粉青霓虹管线渐变 -->
+    <linearGradient id="neonCyanPink" x1="10%" y1="8%" x2="92%" y2="92%">
+      <stop offset="0%" stop-color="#00f0ff"/>
+      <stop offset="52%" stop-color="#c259ff"/>
+      <stop offset="100%" stop-color="#ff2e93"/>
+    </linearGradient>
+
+    <!-- 细锐霓虹粉光渐变 -->
+    <linearGradient id="neonPinkGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff4ba8"/>
+      <stop offset="100%" stop-color="#ffd06b"/>
+    </linearGradient>
+
+    <!-- 酒杯微醺液面柔光 -->
+    <linearGradient id="drinkTint" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff4fa8" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#ff9a3c" stop-opacity="0.16"/>
+    </linearGradient>
+
+    <!-- 骰子经典红 1 点 / 酒杯红樱桃 -->
+    <radialGradient id="crimsonPip" cx="38%" cy="34%" r="65%">
+      <stop offset="0%" stop-color="#ffb8cf"/>
+      <stop offset="45%" stop-color="#ff2a70"/>
+      <stop offset="100%" stop-color="#c90046"/>
+    </radialGradient>
+
+    <!-- 霓虹管外辉光滤镜 -->
+    <filter id="neonGlow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="3.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="pipGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 极克制透明暗紫几何底面（等轴六角立体骰子轮廓，彻底告别卡通圆角方块 App 图标！） -->
+  <polygon
+    points="80,12 140,46 140,114 80,148 20,114 20,46"
+    fill="#090714"
+    fill-opacity="0.56"
+  />
+
+  <!-- 外廓：等轴立体六边形霓虹骰子管线 -->
+  <polygon
+    points="80,12 140,46 140,114 80,148 20,114 20,46"
+    fill="none"
+    stroke="url(#neonCyanPink)"
+    stroke-width="3.6"
+    stroke-linejoin="miter"
+    filter="url(#neonGlow)"
+  />
+
+  <!-- 立体骰子内部三条极细建筑感结构棱线（隐约构成 3D 立方体透视） -->
+  <path
+    d="M20,46 L52,64 M140,46 L108,64 M80,148 L80,124"
+    fill="none"
+    stroke="#00f0ff"
+    stroke-opacity="0.34"
+    stroke-width="1.6"
+    stroke-linecap="round"
+  />
+  <!-- 外角微切赛博装饰刻度 -->
+  <path
+    d="M80,22 L131,51 L131,109 L80,138 L29,109 L29,51 Z"
+    fill="none"
+    stroke="#ffffff"
+    stroke-opacity="0.14"
+    stroke-width="1"
+  />
+
+  <!-- 中央核心意象：极简锐利赛博霓虹鸡尾酒杯 × 倾斜液面 × 骰子红 1 点 -->
+  <!-- 酒杯内微醺粉金半透明液面（略微倾荡） -->
+  <polygon
+    points="55,63 107,57 80,91"
+    fill="url(#drinkTint)"
+  />
+  <!-- 酒杯倾斜发光液面线 -->
+  <line
+    x1="55" y1="63" x2="107" y2="57"
+    stroke="url(#neonPinkGold)"
+    stroke-width="2.6"
+    stroke-linecap="round"
+    filter="url(#neonGlow)"
+  />
+  <!-- 高脚鸡尾酒杯几何灯管轮廓（V 形杯身 + 纤细杯柄 + 锐利杯座） -->
+  <path
+    d="M44,48 L116,48 L80,92 Z"
+    fill="none"
+    stroke="#e8fbff"
+    stroke-width="3.2"
+    stroke-linejoin="miter"
+    filter="url(#neonGlow)"
+  />
+  <path
+    d="M80,92 L80,122 M60,122 L100,122"
+    fill="none"
+    stroke="#7ef5ff"
+    stroke-width="3.2"
+    stroke-linecap="round"
+    filter="url(#neonGlow)"
+  />
+
+  <!-- 悬浮于杯口微倾签上的猩红百搭「1 点」（既是骰子核心红点，亦是酒杯红樱桃！） -->
+  <line
+    x1="96" y1="31" x2="77" y2="66"
+    stroke="#ffd8e8"
+    stroke-opacity="0.72"
+    stroke-width="1.6"
+    stroke-linecap="round"
+  />
+  <circle cx="89" cy="44" r="7.4" fill="url(#crimsonPip)" filter="url(#pipGlow)"/>
+  <circle cx="86.8" cy="41.8" r="2.1" fill="#ffffff" opacity="0.88"/>
+
+  <!-- 立体骰子左右立面极简暗光骰点（左 2 点、右 3 点，点睛骰子身份而不杂乱） -->
+  <g fill="#00f0ff" opacity="0.72">
+    <circle cx="34" cy="76" r="2.5"/>
+    <circle cx="44" cy="96" r="2.5"/>
+  </g>
+  <g fill="#ff6ec4" opacity="0.78">
+    <circle cx="126" cy="72" r="2.5"/>
+    <circle cx="121" cy="86" r="2.5"/>
+    <circle cx="116" cy="100" r="2.5"/>
+  </g>
+</svg>

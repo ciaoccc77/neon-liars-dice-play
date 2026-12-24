@@ -1,0 +1,903 @@
+{
+  "modelName": "可口可爱 Kekou Keai · WebGL2 Live2D Rig",
+  "version": "2.0.0",
+  "canvasWidth": 832,
+  "canvasHeight": 1248,
+  "headPivot": [
+    0.5,
+    0.265625
+  ],
+  "neckPivot": [
+    0.5,
+    0.333984375
+  ],
+  "eyeLCenter": [
+    0.5592382756648556,
+    0.24608473930035268
+  ],
+  "eyeRCenter": [
+    0.4374644926712874,
+    0.24993431144188163
+  ],
+  "mouthCenter": [
+    0.499266862170088,
+    0.30322265625
+  ],
+  "faceTurn": {
+    "chinHeight": 0.94,
+    "backHairTurnScale": 0.28
+  },
+  "expressionAxes": {
+    "eyeLineDeg": 0
+  },
+  "parts": [
+    {
+      "id": "ponytail",
+      "name": "High Ponytail",
+      "nameZh": "高马尾",
+      "group": "hair",
+      "src": "./model_kekou/parts/ponytail.webp",
+      "pivot": [
+        0.5630498533724341,
+        0.091796875
+      ],
+      "bounds": {
+        "x": 357,
+        "y": 50,
+        "w": 275,
+        "h": 348
+      },
+      "meshCols": 10,
+      "meshRows": 18,
+      "zIndex": 0,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "back_hair",
+      "name": "Back Hair",
+      "nameZh": "后发",
+      "group": "hair",
+      "src": "./model_kekou/parts/back_hair.webp",
+      "pivot": [
+        0.5,
+        0.185546875
+      ],
+      "bounds": {
+        "x": 276,
+        "y": 98,
+        "w": 296,
+        "h": 320
+      },
+      "meshCols": 10,
+      "meshRows": 12,
+      "zIndex": 1,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "body_torso",
+      "name": "Body & Blazer",
+      "nameZh": "西装身体",
+      "group": "body",
+      "src": "./model_kekou/parts/body_torso.webp",
+      "pivot": [
+        0.5,
+        0.60546875
+      ],
+      "bounds": {
+        "x": 132,
+        "y": 372,
+        "w": 570,
+        "h": 876
+      },
+      "meshCols": 12,
+      "meshRows": 16,
+      "zIndex": 2,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "necktie",
+      "name": "Teal Necktie",
+      "nameZh": "青蓝领带",
+      "group": "accessory",
+      "src": "./model_kekou/parts/necktie.webp",
+      "pivot": [
+        0.5029325513196481,
+        0.3759765625
+      ],
+      "bounds": {
+        "x": 367,
+        "y": 467,
+        "w": 100,
+        "h": 435
+      },
+      "meshCols": 6,
+      "meshRows": 14,
+      "zIndex": 3,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "neck_shadow",
+      "name": "Neck Shadow",
+      "nameZh": "颈部阴影",
+      "group": "body",
+      "src": "./model_kekou/parts/neck_shadow.webp",
+      "pivot": [
+        0.5,
+        0.333984375
+      ],
+      "bounds": {
+        "x": 384,
+        "y": 394,
+        "w": 65,
+        "h": 46
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "zIndex": 4,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ear_R",
+      "name": "Right Ear",
+      "nameZh": "右耳",
+      "group": "head",
+      "src": "./model_kekou/parts/ear_R.webp",
+      "pivot": [
+        0.3782991202346041,
+        0.259765625
+      ],
+      "bounds": {
+        "x": 296,
+        "y": 290,
+        "w": 55,
+        "h": 74
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "zIndex": 5,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ear_L",
+      "name": "Left Ear",
+      "nameZh": "左耳",
+      "group": "head",
+      "src": "./model_kekou/parts/ear_L.webp",
+      "pivot": [
+        0.6187683284457478,
+        0.2578125
+      ],
+      "bounds": {
+        "x": 476,
+        "y": 288,
+        "w": 63,
+        "h": 74
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "zIndex": 6,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "face_base",
+      "name": "Face Base",
+      "nameZh": "脸部底形",
+      "group": "head",
+      "src": "./model_kekou/parts/face_base.webp",
+      "pivot": [
+        0.5,
+        0.265625
+      ],
+      "bounds": {
+        "x": 296,
+        "y": 116,
+        "w": 236,
+        "h": 303
+      },
+      "meshCols": 14,
+      "meshRows": 14,
+      "zIndex": 7,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "cheek_blush",
+      "name": "Cheek Blush",
+      "nameZh": "基础腮红",
+      "group": "face",
+      "src": "./model_kekou/parts/cheek_blush.webp",
+      "pivot": [
+        0.5,
+        0.265625
+      ],
+      "bounds": {
+        "x": 327,
+        "y": 324,
+        "w": 174,
+        "h": 38
+      },
+      "meshCols": 6,
+      "meshRows": 4,
+      "zIndex": 8,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "expr_blush_heavy",
+      "name": "Shy Blush Lines",
+      "nameZh": "害羞斜线红晕",
+      "group": "face",
+      "src": "./model_kekou/parts/expr_blush_heavy.webp",
+      "pivot": [
+        0.5,
+        0.265625
+      ],
+      "bounds": {
+        "x": 326,
+        "y": 320,
+        "w": 177,
+        "h": 46
+      },
+      "meshCols": 8,
+      "meshRows": 4,
+      "zIndex": 9,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_sclera",
+      "name": "Right Sclera",
+      "nameZh": "右眼眼白",
+      "group": "face",
+      "src": "./model_kekou/parts/eye_R_sclera.webp",
+      "pivot": [
+        0.4374644926712874,
+        0.24993431144188163
+      ],
+      "bounds": {
+        "x": 328,
+        "y": 297,
+        "w": 64,
+        "h": 45
+      },
+      "meshCols": 8,
+      "meshRows": 6,
+      "zIndex": 10,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_sclera",
+      "name": "Left Sclera",
+      "nameZh": "左眼眼白",
+      "group": "face",
+      "src": "./model_kekou/parts/eye_L_sclera.webp",
+      "pivot": [
+        0.5592382756648556,
+        0.24608473930035268
+      ],
+      "bounds": {
+        "x": 435,
+        "y": 292,
+        "w": 65,
+        "h": 43
+      },
+      "meshCols": 8,
+      "meshRows": 6,
+      "zIndex": 11,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_iris",
+      "name": "Right Iris",
+      "nameZh": "右眼银灰瞳",
+      "group": "face",
+      "src": "./model_kekou/parts/eye_R_iris.webp",
+      "pivot": [
+        0.4374644926712874,
+        0.24993431144188163
+      ],
+      "bounds": {
+        "x": 341,
+        "y": 288,
+        "w": 47,
+        "h": 50
+      },
+      "meshCols": 8,
+      "meshRows": 8,
+      "clipBy": "eye_R_sclera",
+      "zIndex": 12,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_iris",
+      "name": "Left Iris",
+      "nameZh": "左眼银灰瞳",
+      "group": "face",
+      "src": "./model_kekou/parts/eye_L_iris.webp",
+      "pivot": [
+        0.5592382756648556,
+        0.24608473930035268
+      ],
+      "bounds": {
+        "x": 442,
+        "y": 282,
+        "w": 48,
+        "h": 50
+      },
+      "meshCols": 8,
+      "meshRows": 8,
+      "clipBy": "eye_L_sclera",
+      "zIndex": 13,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_highlight_sub",
+      "name": "Right Sub Highlight",
+      "nameZh": "右眼次高光",
+      "group": "face",
+      "src": "./model_kekou/parts/eye_R_highlight_sub.webp",
+      "pivot": [
+        0.4374644926712874,
+        0.24993431144188163
+      ],
+      "bounds": {
+        "x": 359,
+        "y": 316,
+        "w": 17,
+        "h": 10
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "clipBy": "eye_R_sclera",
+      "zIndex": 14,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_highlight_sub",
+      "name": "Left Sub Highlight",
+      "nameZh": "左眼次高光",
+      "group": "face",
+      "src": "./model_kekou/parts/eye_L_highlight_sub.webp",
+      "pivot": [
+        0.5592382756648556,
+        0.24608473930035268
+      ],
+      "bounds": {
+        "x": 461,
+        "y": 311,
+        "w": 16,
+        "h": 11
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "clipBy": "eye_L_sclera",
+      "zIndex": 15,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_highlight_main",
+      "name": "Right Main Highlight",
+      "nameZh": "右眼主高光",
+      "group": "face",
+      "src": "./model_kekou/parts/eye_R_highlight_main.webp",
+      "pivot": [
+        0.4374644926712874,
+        0.24993431144188163
+      ],
+      "bounds": {
+        "x": 360,
+        "y": 300,
+        "w": 11,
+        "h": 10
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "clipBy": "eye_R_sclera",
+      "zIndex": 16,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_highlight_main",
+      "name": "Left Main Highlight",
+      "nameZh": "左眼主高光",
+      "group": "face",
+      "src": "./model_kekou/parts/eye_L_highlight_main.webp",
+      "pivot": [
+        0.5592382756648556,
+        0.24608473930035268
+      ],
+      "bounds": {
+        "x": 454,
+        "y": 294,
+        "w": 21,
+        "h": 22
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "clipBy": "eye_L_sclera",
+      "zIndex": 17,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_lashes_lower",
+      "name": "Right Lower Lashes",
+      "nameZh": "右眼下睫毛",
+      "group": "face",
+      "src": "./model_kekou/parts/eye_R_lashes_lower.webp",
+      "pivot": [
+        0.4374644926712874,
+        0.24993431144188163
+      ],
+      "bounds": {
+        "x": 331,
+        "y": 318,
+        "w": 54,
+        "h": 25
+      },
+      "meshCols": 6,
+      "meshRows": 3,
+      "zIndex": 18,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_lashes_lower",
+      "name": "Left Lower Lashes",
+      "nameZh": "左眼下睫毛",
+      "group": "face",
+      "src": "./model_kekou/parts/eye_L_lashes_lower.webp",
+      "pivot": [
+        0.5592382756648556,
+        0.24608473930035268
+      ],
+      "bounds": {
+        "x": 439,
+        "y": 313,
+        "w": 58,
+        "h": 25
+      },
+      "meshCols": 6,
+      "meshRows": 3,
+      "zIndex": 19,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_lashes_upper",
+      "name": "Right Upper Lashes",
+      "nameZh": "右眼上睫毛",
+      "group": "face",
+      "src": "./model_kekou/parts/eye_R_lashes_upper.webp",
+      "pivot": [
+        0.4374644926712874,
+        0.24993431144188163
+      ],
+      "bounds": {
+        "x": 316,
+        "y": 284,
+        "w": 76,
+        "h": 45
+      },
+      "meshCols": 10,
+      "meshRows": 4,
+      "zIndex": 20,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_lashes_upper",
+      "name": "Left Upper Lashes",
+      "nameZh": "左眼上睫毛",
+      "group": "face",
+      "src": "./model_kekou/parts/eye_L_lashes_upper.webp",
+      "pivot": [
+        0.5592382756648556,
+        0.24608473930035268
+      ],
+      "bounds": {
+        "x": 434,
+        "y": 280,
+        "w": 79,
+        "h": 42
+      },
+      "meshCols": 10,
+      "meshRows": 4,
+      "zIndex": 21,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_crease",
+      "name": "Right Crease",
+      "nameZh": "右眼双眼皮",
+      "group": "face",
+      "src": "./model_kekou/parts/eye_R_crease.webp",
+      "pivot": [
+        0.4374644926712874,
+        0.24993431144188163
+      ],
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 7,
+        "h": 7
+      },
+      "meshCols": 6,
+      "meshRows": 2,
+      "zIndex": 22,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_crease",
+      "name": "Left Crease",
+      "nameZh": "左眼双眼皮",
+      "group": "face",
+      "src": "./model_kekou/parts/eye_L_crease.webp",
+      "pivot": [
+        0.5592382756648556,
+        0.24608473930035268
+      ],
+      "bounds": {
+        "x": 483,
+        "y": 283,
+        "w": 10,
+        "h": 8
+      },
+      "meshCols": 6,
+      "meshRows": 2,
+      "zIndex": 23,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_closed",
+      "name": "Right Closed Lid",
+      "nameZh": "右眼高冷闭眼",
+      "group": "face",
+      "src": "./model_kekou/parts/eye_R_closed.webp",
+      "pivot": [
+        0.4374644926712874,
+        0.24993431144188163
+      ],
+      "bounds": {
+        "x": 319,
+        "y": 306,
+        "w": 72,
+        "h": 25
+      },
+      "meshCols": 8,
+      "meshRows": 3,
+      "zIndex": 24,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_closed",
+      "name": "Left Closed Lid",
+      "nameZh": "左眼高冷闭眼",
+      "group": "face",
+      "src": "./model_kekou/parts/eye_L_closed.webp",
+      "pivot": [
+        0.5592382756648556,
+        0.24608473930035268
+      ],
+      "bounds": {
+        "x": 440,
+        "y": 304,
+        "w": 73,
+        "h": 26
+      },
+      "meshCols": 8,
+      "meshRows": 3,
+      "zIndex": 25,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_cavity",
+      "name": "Mouth Cavity",
+      "nameZh": "口腔内部",
+      "group": "face",
+      "src": "./model_kekou/parts/mouth_cavity.webp",
+      "pivot": [
+        0.499266862170088,
+        0.30322265625
+      ],
+      "bounds": {
+        "x": 395,
+        "y": 364,
+        "w": 39,
+        "h": 32
+      },
+      "meshCols": 8,
+      "meshRows": 6,
+      "zIndex": 26,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_tongue",
+      "name": "Tongue",
+      "nameZh": "舌头",
+      "group": "face",
+      "src": "./model_kekou/parts/mouth_tongue.webp",
+      "pivot": [
+        0.499266862170088,
+        0.30322265625
+      ],
+      "bounds": {
+        "x": 398,
+        "y": 377,
+        "w": 36,
+        "h": 18
+      },
+      "meshCols": 6,
+      "meshRows": 4,
+      "clipBy": "mouth_cavity",
+      "zIndex": 27,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_teeth",
+      "name": "Upper Teeth",
+      "nameZh": "上排牙齿",
+      "group": "face",
+      "src": "./model_kekou/parts/mouth_teeth.webp",
+      "pivot": [
+        0.499266862170088,
+        0.30322265625
+      ],
+      "bounds": {
+        "x": 405,
+        "y": 367,
+        "w": 22,
+        "h": 8
+      },
+      "meshCols": 6,
+      "meshRows": 3,
+      "clipBy": "mouth_cavity",
+      "zIndex": 28,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_lip_open",
+      "name": "Open Lip Rim",
+      "nameZh": "张嘴唇线",
+      "group": "face",
+      "src": "./model_kekou/parts/mouth_lip_open.webp",
+      "pivot": [
+        0.499266862170088,
+        0.30322265625
+      ],
+      "bounds": {
+        "x": 395,
+        "y": 364,
+        "w": 41,
+        "h": 31
+      },
+      "meshCols": 8,
+      "meshRows": 4,
+      "zIndex": 29,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_pout",
+      "name": "Pout / Sigh Mouth",
+      "nameZh": "抿嘴/叹气嘴",
+      "group": "face",
+      "src": "./model_kekou/parts/mouth_pout.webp",
+      "pivot": [
+        0.499266862170088,
+        0.30322265625
+      ],
+      "bounds": {
+        "x": 400,
+        "y": 364,
+        "w": 32,
+        "h": 28
+      },
+      "meshCols": 6,
+      "meshRows": 4,
+      "zIndex": 30,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_closed",
+      "name": "Neutral Closed Mouth",
+      "nameZh": "高冷闭口",
+      "group": "face",
+      "src": "./model_kekou/parts/mouth_closed.webp",
+      "pivot": [
+        0.499266862170088,
+        0.30322265625
+      ],
+      "bounds": {
+        "x": 402,
+        "y": 373,
+        "w": 26,
+        "h": 11
+      },
+      "meshCols": 8,
+      "meshRows": 3,
+      "zIndex": 31,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "nose",
+      "name": "Nose Dot",
+      "nameZh": "鼻子",
+      "group": "face",
+      "src": "./model_kekou/parts/nose.webp",
+      "pivot": [
+        0.49560117302052786,
+        0.283203125
+      ],
+      "bounds": {
+        "x": 406,
+        "y": 344,
+        "w": 14,
+        "h": 15
+      },
+      "meshCols": 3,
+      "meshRows": 3,
+      "zIndex": 32,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "expr_gloom",
+      "name": "Forehead Gloom",
+      "nameZh": "额头阴沉阴影",
+      "group": "face",
+      "src": "./model_kekou/parts/expr_gloom.webp",
+      "pivot": [
+        0.5,
+        0.265625
+      ],
+      "bounds": {
+        "x": 302,
+        "y": 198,
+        "w": 227,
+        "h": 117
+      },
+      "meshCols": 10,
+      "meshRows": 6,
+      "zIndex": 33,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_R",
+      "name": "Right Side Hair",
+      "nameZh": "右侧鬓发",
+      "group": "hair",
+      "src": "./model_kekou/parts/hair_side_R.webp",
+      "pivot": [
+        0.4032258064516129,
+        0.17578125
+      ],
+      "bounds": {
+        "x": 252,
+        "y": 191,
+        "w": 114,
+        "h": 271
+      },
+      "meshCols": 8,
+      "meshRows": 14,
+      "zIndex": 34,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_L",
+      "name": "Left Side Hair",
+      "nameZh": "左侧鬓发",
+      "group": "hair",
+      "src": "./model_kekou/parts/hair_side_L.webp",
+      "pivot": [
+        0.5791788856304986,
+        0.17578125
+      ],
+      "bounds": {
+        "x": 462,
+        "y": 191,
+        "w": 61,
+        "h": 252
+      },
+      "meshCols": 8,
+      "meshRows": 14,
+      "zIndex": 35,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_bangs",
+      "name": "Front Bangs",
+      "nameZh": "前额刘海",
+      "group": "hair",
+      "src": "./model_kekou/parts/hair_bangs.webp",
+      "pivot": [
+        0.49853372434017595,
+        0.115234375
+      ],
+      "bounds": {
+        "x": 252,
+        "y": 88,
+        "w": 308,
+        "h": 287
+      },
+      "meshCols": 14,
+      "meshRows": 14,
+      "zIndex": 36,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_R",
+      "name": "Right Eyebrow",
+      "nameZh": "右眉",
+      "group": "face",
+      "src": "./model_kekou/parts/brow_R.webp",
+      "pivot": [
+        0.42008797653958946,
+        0.21728515625
+      ],
+      "bounds": {
+        "x": 312,
+        "y": 262,
+        "w": 75,
+        "h": 20
+      },
+      "meshCols": 6,
+      "meshRows": 2,
+      "overBangs": true,
+      "zIndex": 37,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_L",
+      "name": "Left Eyebrow",
+      "nameZh": "左眉",
+      "group": "face",
+      "src": "./model_kekou/parts/brow_L.webp",
+      "pivot": [
+        0.5623167155425219,
+        0.21240234375
+      ],
+      "bounds": {
+        "x": 434,
+        "y": 258,
+        "w": 70,
+        "h": 17
+      },
+      "meshCols": 6,
+      "meshRows": 2,
+      "overBangs": true,
+      "zIndex": 38,
+      "visible": true,
+      "opacity": 1
+    }
+  ]
+}

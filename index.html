@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050508" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+  <link rel="preload" href="./model_kekou/rig.json" as="fetch" crossorigin />
+  <title>酒时九点醉 · 99 PROOF BAR</title>
+  <meta name="description" content="第一人称 3D 赛博酒吧摇骰拼酒：与可口可爱在午夜卡座神仙斗法，22 种作弊千术、99 点违禁绝杀、351 句全日语配音与破晓真结局 CG。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="酒时九点醉 · 99 PROOF BAR" />
+  <meta property="og:title" content="酒时九点醉 · 99 Proof Dice — 午夜赛博酒吧千术大话骰" />
+  <meta property="og:description" content="第一人称 3D 赛博酒吧摇骰拼酒：与可口可爱在午夜卡座神仙斗法，22 种作弊千术、99 点违禁绝杀、351 句全日语配音与破晓真结局 CG。" />
+  <meta property="og:url" content="https://ciaoccc77.github.io/neon-liars-dice-play/" />
+  <meta property="og:image" content="https://ciaoccc77.github.io/neon-liars-dice-play/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="675" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="酒时九点醉 · 99 Proof Dice — 午夜赛博酒吧千术大话骰" />
+  <meta name="twitter:description" content="第一人称 3D 赛博酒吧摇骰拼酒：22 种作弊千术、99 点违禁绝杀、351 句全日语配音与破晓真结局 CG。" />
+  <meta name="twitter:image" content="https://ciaoccc77.github.io/neon-liars-dice-play/og-cover.jpg" />
+  <script type="module" crossorigin src="./assets/index-CNvHtcJD.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/vendor-three-vBGnTD_f.js">
+  <link rel="modulepreload" crossorigin href="./assets/live2d-engine-BlCZ7sW0.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-CfYWXcEJ.css">
+</head>
+<body class="lobby-flow">
+  <!-- 全屏 3D 赛博酒吧舞台 -->
+  <div id="canvas-container"></div>
+  <div class="drunk-vignette" aria-hidden="true"></div>
+
+  <!-- 手机竖屏旋转横屏引导遮罩（竖屏自动拦截并暂缓过场，横屏瞬间消失开玩） -->
+  <div id="portraitGuard" class="portrait-guard" aria-hidden="true">
+    <div class="nc-panel portrait-card">
+      <div class="nc-corner-accent" aria-hidden="true"></div>
+      <div class="portrait-phone-stage" aria-hidden="true">
+        <svg class="portrait-phone-svg" viewBox="0 0 64 64">
+          <rect x="20" y="10" width="24" height="44" rx="3" />
+          <line x1="28" y1="15" x2="36" y2="15" />
+          <circle cx="32" cy="48.5" r="1.6" fill="currentColor" stroke="none" />
+        </svg>
+        <svg class="portrait-arc-svg" viewBox="0 0 64 64">
+          <path d="M12 36 A22 22 0 0 1 28 12" />
+          <path d="M23 9 L29 12 L25 18" />
+        </svg>
+      </div>
+      <div class="nc-kicker">LANDSCAPE REQUIRED // 横屏模式</div>
+      <h2 class="portrait-title">请将手机横过来游玩</h2>
+      <p class="portrait-desc">《酒时九点醉》采用第一人称宽屏赛博酒桌视角，请关闭系统方向锁定并将设备横置。</p>
+      <div class="portrait-actions">
+        <button id="btnAutoLandscape" class="nc-btn nc-btn-gold nc-btn-lg" type="button">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>
+          <span>尝试一键全屏横屏</span>
+        </button>
+      </div>
+      <div id="portraitHint" class="portrait-hint"></div>
+    </div>
+  </div>
+
+  <!-- 首次入场过场黑屏暗幕与极简跳过条（等待 Live2D 就绪期间静谧呼吸提示，杜绝慢网空沙发） -->
+  <div id="introCurtain" class="intro-curtain active" aria-hidden="true">
+    <div id="introLoadHint" class="intro-load-hint">NOCTURNE BAR // 正在步入卡座……</div>
+  </div>
+  <div id="introSkipWrap" class="intro-skip-wrap" style="display:none;">
+    <span class="intro-dot" aria-hidden="true"></span>
+    <span class="intro-sub-tag">ENTERING VIP BOOTH // 步入夜场卡座</span>
+    <button id="btnSkipIntro" class="nc-btn nc-btn-ghost nc-btn-xs" type="button">SKIP ›</button>
+  </div>
+
+  <!-- 落座后登记玩家名号：VIP 入席签单卡（停靠中下部，绝不遮挡对面可口可爱的脸） -->
+  <div id="namePromptLayer" class="lobby-bottom-layer" style="display:none;">
+    <div class="nc-panel name-prompt-card hud-interactive">
+      <div class="nc-corner-accent" aria-hidden="true"></div>
+      <div class="nc-kicker">NOCTURNE TABLE 01 // GUEST CHECK-IN</div>
+      <h2 class="name-prompt-title">报上你的名号</h2>
+      <p class="name-prompt-desc">今晚的酒单将记在你的名下——愿赌服输，不醉不归。</p>
+      <div class="name-input-row">
+        <input id="playerNameInput" class="name-input" type="text" maxlength="10" placeholder="输入代号（如：夜场赌神）" autocomplete="off" />
+        <button id="btnRandomName" class="nc-btn nc-btn-ghost" type="button" title="随机酒桌代号">
+          <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+          <span>随机</span>
+        </button>
+      </div>
+      <div class="name-actions">
+        <button id="btnConfirmName" class="nc-btn nc-btn-gold nc-btn-lg" type="button">
+          <span>落座选局</span>
+          <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 首次起名后的轻盈新手引导询问卡（停靠底部，不挡可口可爱脸，可一键跳过） -->
+  <div id="tutorialOfferLayer" class="lobby-bottom-layer" style="display:none;">
+    <div class="nc-panel tutorial-offer-card hud-interactive">
+      <div class="nc-corner-accent" aria-hidden="true"></div>
+      <div class="nc-kicker">WARM-UP // 03 QUICK HANDS</div>
+      <h2 class="name-prompt-title">一分钟上手：三局摸透酒桌规矩</h2>
+      <p class="name-prompt-desc">由可口可爱亲自陪练，在真实牌桌上亲手体验最核心的三招——随时可以跳过。</p>
+      <div class="tut-offer-pills" aria-hidden="true">
+        <span>01 大话骰与百搭 1</span>
+        <span>02 偷看砸骰连招</span>
+        <span>03 违禁升维反压</span>
+      </div>
+      <div class="tut-offer-actions">
+        <button id="btnStartTutorialFromOffer" class="nc-btn nc-btn-gold nc-btn-lg" type="button">
+          <span>开始新手教学（约 1 分钟）</span>
+          <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <button id="btnSkipTutorialFromOffer" class="nc-btn nc-btn-ghost" type="button">老手跳过，直接选关</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 难度 1~5 关卡选择：暗夜酒单双栏试炼控制台（停靠底部，完整露出人物与舞台） -->
+  <div id="levelSelectLayer" class="level-select-layer" style="display:none;">
+    <div class="nc-panel level-select-panel hud-interactive">
+      <div class="nc-corner-accent" aria-hidden="true"></div>
+      <div class="level-select-head">
+        <div class="level-head-left">
+          <span class="nc-kicker">NIGHT TRIAL // 05 STAGES</span>
+          <h2 class="level-select-title">选择今晚的酒局</h2>
+        </div>
+        <div class="level-profile-bar">
+          <span id="levelProfileName" class="profile-chip">GUEST // 来客</span>
+          <span id="levelProgressPill" class="profile-chip is-accent">01 / 05 UNLOCKED</span>
+          <button id="btnLevelTutorial" class="nc-btn nc-btn-gold nc-btn-xs" type="button">新手教学</button>
+          <button id="btnLevelGuide" class="nc-btn nc-btn-cyan nc-btn-xs" type="button">玩法规则</button>
+          <button id="btnLevelCoasters" class="nc-btn nc-btn-gold nc-btn-xs" type="button" title="查看并更换 3D 主桌中央「夜场荣誉杯垫」">杯垫柜 <span id="levelCoasterBadge" class="inline-count-tag">0/10</span></button>
+          <button id="btnLevelVoices" class="nc-btn nc-btn-cyan nc-btn-xs" type="button" style="display:none;" title="打开可口可爱语音收藏馆（通关难度 01 开放）">语音馆 <span id="levelVoiceBadge" class="inline-count-tag">0/351</span></button>
+          <button id="btnReplayEnding" class="nc-btn nc-btn-crimson nc-btn-xs" type="button" style="display:none;">结局回忆</button>
+          <button id="btnEditName" class="nc-btn nc-btn-ghost nc-btn-xs" type="button">改名</button>
+          <button id="btnReplayIntro" class="nc-btn nc-btn-ghost nc-btn-xs" type="button">重播入场</button>
+          <button id="btnCloseLevelSelect" class="nc-btn nc-btn-ghost nc-btn-xs" type="button" style="display:none;">返回对局</button>
+        </div>
+      </div>
+
+      <div class="level-console-body">
+        <!-- 左栏：5 阶编号阶梯清单 -->
+        <div id="levelRail" class="level-rail" role="tablist" aria-label="选择难度"></div>
+        <!-- 右栏：选中关卡详情情报卡 + 开始对局主按钮 -->
+        <div id="levelDetailPane" class="level-detail-pane"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 选关界面专属：351 句可口可爱语音收藏馆（通关难度 01 开放；停靠下半屏，顶部实时呈现台词框与可口微表情） -->
+  <div id="voiceGalleryLayer" class="voice-gallery-layer" style="display:none;">
+    <div class="nc-panel voice-gallery-panel hud-interactive">
+      <div class="nc-corner-accent" aria-hidden="true"></div>
+      <div class="voice-panel-head">
+        <div class="voice-panel-title-block">
+          <div class="voice-panel-kicker-row">
+            <span class="nc-kicker">KEKO VOICE ARCHIVE // FULL JP DUB</span>
+            <strong id="voiceProgressNum" class="voice-progress-num">已收录 0 / 351 句</strong>
+            <span id="voiceProgressPct" class="voice-progress-pct">0.0%</span>
+          </div>
+          <div class="voice-progress-track" aria-hidden="true">
+            <div id="voiceProgressFill" class="voice-progress-fill" style="width:0%;"></div>
+          </div>
+        </div>
+        <div class="voice-panel-actions">
+          <button id="btnVoiceExpandToggle" class="nc-btn nc-btn-ghost nc-btn-xs" type="button" title="展开或收起语音列表高度">展开列表</button>
+          <button id="btnCloseVoiceGallery" class="nc-btn nc-btn-cyan nc-btn-xs" type="button">返回选关</button>
+        </div>
+      </div>
+
+      <div class="voice-filter-toolbar">
+        <div id="voiceCatFilters" class="voice-chip-group" role="group" aria-label="语音场景分类"></div>
+        <div class="voice-subfilter-row">
+          <div id="voiceTierFilters" class="voice-chip-group is-tiers" role="group" aria-label="醉态筛选">
+            <button class="voice-filter-chip is-active" data-tier="all" type="button">全部醉态</button>
+            <button class="voice-filter-chip is-tier-sober" data-tier="sober" type="button">清醒</button>
+            <button class="voice-filter-chip is-tier-tipsy" data-tier="tipsy" type="button">微醺</button>
+            <button class="voice-filter-chip is-tier-wasted" data-tier="wasted" type="button">大醉</button>
+          </div>
+          <button id="btnVoiceOnlyUnlocked" class="voice-filter-chip is-toggle" type="button">仅看已收录</button>
+        </div>
+      </div>
+
+      <div class="voice-gallery-scroll">
+        <div id="voiceGalleryGrid" class="voice-gallery-grid"></div>
+        <div id="voiceGalleryEmpty" class="voice-gallery-empty" style="display:none;">当前筛选条件下暂无已收录语音，去牌桌上和可口多喝两杯或戳戳她试试吧。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 选关界面专属：3D 吧台「夜场荣誉杯垫柜」（停靠下半屏，顶部实时预览主桌中央发光金属杯垫） -->
+  <div id="coasterCabinetLayer" class="coaster-cabinet-layer" style="display:none;">
+    <div class="nc-panel coaster-cabinet-panel hud-interactive">
+      <div class="nc-corner-accent" aria-hidden="true"></div>
+      <div class="coaster-panel-head">
+        <div class="coaster-head-left">
+          <div class="voice-panel-kicker-row">
+            <span class="nc-kicker">COASTER ARCHIVE // 3D 主桌荣誉杯垫柜</span>
+            <strong id="coasterProgressNum" class="voice-progress-num">已点亮 0 / 10 枚</strong>
+          </div>
+          <span class="coaster-sub-hint">点击已解锁杯垫即可实时铺设到 3D 酒桌中央酒杯正下方，同步切换霓虹桌环光效</span>
+        </div>
+        <div class="voice-panel-actions">
+          <button id="btnUnequipCoaster" class="nc-btn nc-btn-ghost nc-btn-xs" type="button">恢复默认 VIP·09</button>
+          <button id="btnCloseCoasterCabinet" class="nc-btn nc-btn-cyan nc-btn-xs" type="button">返回选关</button>
+        </div>
+      </div>
+      <div class="coaster-cabinet-scroll">
+        <div id="coasterCabinetGrid" class="coaster-cabinet-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 午夜无尽连胜场：轮间「吧台休整 + 三选一夜场秘技」构筑面板（下半屏悬浮，不挡可口面部） -->
+  <div id="endlessDraftLayer" class="endless-draft-layer" style="display:none;">
+    <div class="nc-panel endless-draft-panel hud-interactive">
+      <div class="nc-corner-accent" aria-hidden="true"></div>
+      <div class="endless-draft-head">
+        <div class="endless-draft-head-left">
+          <span id="endlessDraftKicker" class="nc-kicker">ENDLESS ROUND 01 CLEARED // 午夜吧台休整</span>
+          <h2 id="endlessDraftTitle" class="endless-draft-title">当前 1 连胜 · 准备迎战第 02 轮</h2>
+        </div>
+        <div class="endless-draft-stats">
+          <span id="endlessDraftDrunkPill" class="profile-chip is-danger">当前醉酒 0 / 6</span>
+          <span id="endlessDraftBestPill" class="profile-chip is-accent">BEST 0 连胜</span>
+          <button id="btnEndlessCashout" class="nc-btn nc-btn-cyan nc-btn-xs" type="button" title="生成并保存当前连胜留影或小票">连胜留影</button>
+          <button id="btnEndlessExitLobby" class="nc-btn nc-btn-ghost nc-btn-xs" type="button" title="结束本趟无尽并返回选关台">返回选关</button>
+        </div>
+      </div>
+
+      <!-- 下轮情报剧透条：提前告知下轮午夜场规与可口Boss特质，让玩家有针对性地选卡反制！ -->
+      <div id="endlessNextPreview" class="endless-next-preview"></div>
+
+      <!-- STEP 1：轮间休整二选一 -->
+      <div id="endlessRestStep" class="endless-step-block">
+        <div class="endless-step-label">STEP 01 / 02 // 吧台休整二选一（稳健解酒 vs 贪婪豪赌）</div>
+        <div class="endless-rest-grid">
+          <button id="btnEndlessRestSober" class="endless-rest-card is-sober" type="button">
+            <div class="er-card-top">
+              <span class="er-tag">SAFE // 醒酒回血</span>
+              <span class="er-badge">醉酒 −2 格</span>
+            </div>
+            <div class="er-title">喝杯醒酒冰水</div>
+            <div id="erSoberDesc" class="er-desc">立刻清除 2 格累计醉酒，稳住血线迎战下轮。</div>
+          </button>
+          <button id="btnEndlessRestGreed" class="endless-rest-card is-greed" type="button">
+            <div class="er-card-top">
+              <span class="er-tag">GREED // 豪赌加码</span>
+              <span class="er-badge">+1 T3底牌 &amp; +1 换批</span>
+            </div>
+            <div class="er-title">原浆加满继续</div>
+            <div class="er-desc">不解酒，下轮开局额外获赠 1 件 T3 顶级道具，且本次秘技多 1 次换批机会！</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2：夜场秘技三选一 -->
+      <div id="endlessPerkStep" class="endless-step-block" style="display:none;">
+        <div class="endless-step-row">
+          <div class="endless-step-label">STEP 02 / 02 // 挑选 1 项「夜场秘技」（永久叠生效至本趟结束）</div>
+          <button id="btnEndlessRerollPerks" class="nc-btn nc-btn-cyan nc-btn-xs" type="button">换一批 (剩余 1 次)</button>
+        </div>
+        <div id="endlessPerkGrid" class="endless-perk-grid"></div>
+      </div>
+
+      <!-- 已持有秘技一览条 -->
+      <div id="endlessOwnedStrip" class="endless-owned-strip"></div>
+    </div>
+  </div>
+
+  <!-- 2077 切角非侵入式杯垫成就解锁浮条（局内触发时右上角轻盈滑出 3 秒） -->
+  <div id="coasterToast" class="coaster-toast" aria-live="polite" aria-hidden="true">
+    <div id="coasterToastIcon" class="coaster-toast-icon"></div>
+    <div class="coaster-toast-body">
+      <div class="coaster-toast-kicker">COASTER UNLOCKED // 夜场杯垫点亮</div>
+      <div id="coasterToastName" class="coaster-toast-name">初入夜场</div>
+      <div id="coasterToastCond" class="coaster-toast-cond">可在选关台「杯垫柜」铺上主桌</div>
+    </div>
+  </div>
+
+  <!-- 开局与小局先手宣告斜切横幅（纯演出，停靠赌桌正中不挡人脸） -->
+  <div id="roundStartBanner" class="round-start-banner" aria-hidden="true">
+    <div class="rsb-card">
+      <div id="rsbKicker" class="rsb-kicker">STAGE 01 // HAND 01</div>
+      <div id="rsbTitle" class="rsb-title">游戏开始</div>
+      <div id="rsbStarter" class="rsb-starter is-player">由你先手 · 准备叫数</div>
+    </div>
+  </div>
+
+  <!-- 输掉后「两眼一黑倒地」断片字幕层 -->
+  <div id="blackoutOverlay" class="blackout-overlay">
+    <div class="nc-panel blackout-card">
+      <div class="blackout-stamp">BLACKOUT // 彻底断片</div>
+      <h2 id="blackoutTitle" class="blackout-title"><span id="blackoutEmoji" class="blackout-emoji"></span><span id="blackoutTitleText" class="blackout-title-text">两眼一黑 · 倒地不起</span></h2>
+      <p id="blackoutSub" class="blackout-sub">耳边只剩酒吧低音炮回响……今晚这桌单，看来是非买不可了。</p>
+      <div id="blackoutSummary" class="blackout-summary"></div>
+      <div class="blackout-actions">
+        <button id="btnBlackoutPrimary" class="nc-btn nc-btn-gold nc-btn-lg" type="button">再战本关</button>
+        <button id="btnBlackoutReceipt" class="nc-btn nc-btn-cyan" type="button">打印今晚酒单</button>
+        <button id="btnBlackoutLevels" class="nc-btn nc-btn-ghost" type="button">切换难度</button>
+        <button id="btnBlackoutPeek" class="nc-btn nc-btn-ghost" type="button">复盘桌面</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 难度 5 首次通关 · 真结局 GALGAME 剧场层（淡出黑幕 + 音乐渐隐 + 双 CG 叠化 + 视觉小说对话） -->
+  <div id="endingOverlay" class="ending-overlay" aria-hidden="true">
+    <!-- 双层 CG 画布：按需懒加载 + 预解码（首屏节省 4.35 MB 流量，进入难度 5 或结局前静默预取） -->
+    <div class="ending-stage" id="endingStage">
+      <img id="endingCgWake" class="ending-cg is-wake" data-src="./cg/ending_wake.webp?v=hd" decoding="async" alt="可口可爱醒来" />
+      <img id="endingCgSmile" class="ending-cg is-smile" data-src="./cg/ending_smile.webp?v=hd" decoding="async" alt="可口可爱微笑" />
+      <canvas id="endingBokehCanvas" class="ending-bokeh-canvas" aria-hidden="true"></canvas>
+      <div class="ending-vignette" aria-hidden="true"></div>
+    </div>
+
+    <!-- 过场黑幕与深夜时间浮印 -->
+    <div id="endingCurtain" class="ending-curtain" aria-hidden="true">
+      <div id="endingCurtainCaption" class="ending-curtain-caption">02:47 AM // 酒吧打烊之后……</div>
+    </div>
+
+    <!-- 右上角低调视觉小说控制条 -->
+    <div id="endingTopBar" class="ending-top-bar">
+      <span class="ending-chapter-tag">TRUE ENDING // 午夜余温</span>
+      <div class="ending-top-actions">
+        <button id="btnEndingHideUi" class="ending-mini-btn" type="button" title="隐藏文字纯享 CG (快捷键 H)">隐藏文字</button>
+        <button id="btnEndingSkip" class="ending-mini-btn" type="button">跳过</button>
+      </div>
+    </div>
+
+    <!-- 底部 GALGAME 对话框 -->
+    <div id="endingDialogueWrap" class="ending-dialogue-wrap">
+      <div id="endingDialogueBox" class="ending-dialogue-box">
+        <div class="ending-speaker-row">
+          <div class="ending-speaker-left">
+            <span id="endingSpeaker" class="ending-speaker">KEKO</span>
+            <span id="endingSpeakerSub" class="ending-speaker-sub">可口可爱</span>
+            <button id="endingVoiceInd" class="voice-speaker-ind is-ending" type="button" title="点击重听该句语音" aria-label="点击重听该句语音" style="display:none;">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <polygon class="vs-cone" points="3 9.2 7.2 9.2 11.8 5.2 11.8 18.8 7.2 14.8 3 14.8" />
+                <path class="vs-w1" d="M15.1 9.1a4.2 4.2 0 0 1 0 5.8" />
+                <path class="vs-w2" d="M18.1 6.3a8.2 8.2 0 0 1 0 11.4" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="endingText" class="ending-text"></div>
+        <div id="endingNextHint" class="ending-next-hint" aria-hidden="true">
+          <span>CLICK / SPACE</span>
+          <svg class="ending-caret" viewBox="0 0 12 8"><path d="M1 1.5L6 6.5L11 1.5"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- 终幕收尾卡（纯净微笑 CG 定格 + 返回酒馆 / 重看结局） -->
+    <div id="endingFinBar" class="ending-fin-bar">
+      <div class="ending-fin-meta">
+        <span class="ending-fin-stamp">TRUE END // FIN</span>
+        <span class="ending-fin-title">下次有空，再一起喝吧。</span>
+      </div>
+      <div class="ending-fin-actions">
+        <button id="btnEndingReceipt" class="nc-btn nc-btn-cyan nc-btn-sm" type="button">打印今晚酒单</button>
+        <button id="btnEndingReplay" class="nc-btn nc-btn-ghost nc-btn-sm" type="button">重看结局</button>
+        <button id="btnEndingReturn" class="nc-btn nc-btn-gold nc-btn-lg" type="button">返回酒馆选关 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3D 教学投影指路信标（实时跟随目标 3D 道具或骰子，零遮挡清晰指向） -->
+  <div id="tutorialBeacon" class="tutorial-beacon" aria-hidden="true">
+    <span id="tutBeaconLabel" class="tut-beacon-label">点此使用</span>
+    <svg class="tut-beacon-arrow" viewBox="0 0 18 11" aria-hidden="true">
+      <path d="M2 2l7 7 7-7" />
+    </svg>
+  </div>
+
+  <!-- 3D 悬停道具 / 骰子信息卡 -->
+  <div id="hoverTooltip" class="hover-tooltip">
+    <div class="tt-head" id="ttHead"></div>
+    <div class="tt-desc" id="ttDesc"></div>
+    <div class="tt-foot" id="ttFoot"></div>
+  </div>
+
+  <!-- 隐藏所有 UI 后的极低调右上角恢复按钮（悬停显亮，也可按 H / Esc 恢复） -->
+  <button id="btnRestoreUi" class="restore-ui-btn" type="button" title="显示界面（快捷键 H / Esc）" aria-label="显示界面">
+    <svg class="ic" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><path d="M1 1l22 22"/></svg>
+  </button>
+
+  <!-- 游戏主 HUD 层（默认穿透点击给 3D 场景） -->
+  <div class="hud-layer">
+    <!-- 极简正式发售版顶栏：左上关卡标 + 中央对称酒量刻度血槽 + 右上 4 枚精简图标 -->
+    <header class="top-hud">
+      <!-- 左上角：关卡编号 + 常驻机位视角切换（无尽胶囊挂于其正下方，零挤压中央血条！） -->
+      <div class="hud-corner-left hud-interactive">
+        <div class="hud-left-primary">
+          <div class="stage-plaque">
+            <span id="stageNo" class="stage-no">01</span>
+            <span id="stageTag" class="stage-name">微醺试探</span>
+          </div>
+          <div class="cam-strip" role="group" aria-label="视角切换">
+            <button class="cam-btn active-cam" data-cam="play" type="button" title="对弈视角 (快捷键 1)">对弈</button>
+            <button class="cam-btn" data-cam="closeup" type="button" title="俯视桌面 (快捷键 2)">桌面</button>
+            <button class="cam-btn" data-cam="bar" type="button" title="酒吧全景 (快捷键 3)">酒吧</button>
+          </div>
+        </div>
+        <!-- 仅午夜无尽连胜场显示：当前场规、Boss 特质与已叠秘技速览胶囊 -->
+        <div class="endless-hud-anchor" id="endlessHudAnchor" style="display:none;">
+          <button id="btnEndlessHudInfo" class="endless-hud-pill" type="button" title="查看本轮午夜场规、可口特质与已持秘技">
+            <span class="ehp-inf">∞</span>
+            <span id="endlessHudText">R01 · 秘技×0</span>
+          </button>
+          <div id="endlessStatusPopover" class="endless-status-popover" style="display:none;"></div>
+        </div>
+      </div>
+
+      <!-- 顶部中央：双侧对称格状酒量血槽 + 中央赌注菱块 -->
+      <div class="combat-meter hud-interactive" id="combatMeter">
+        <div class="meter-side meter-player" id="playerScoreBadge">
+          <div class="meter-meta">
+            <span id="playerNameLabel" class="meter-name">来客</span>
+            <span id="playerStatusTags" class="meter-tags"></span>
+            <span id="playerDrunkNum" class="meter-num">0/4</span>
+          </div>
+          <div id="playerDrunkCells" class="meter-cells"></div>
+        </div>
+
+        <div class="pot-diamond" id="potPill" title="本小局基础赌注酒量">
+          <span class="pot-label">POT</span>
+          <strong id="potValue" class="pot-val">1</strong>
+        </div>
+
+        <div class="meter-side meter-ai" id="aiScoreBadge">
+          <div class="meter-meta">
+            <span id="aiDrunkNum" class="meter-num">0/3</span>
+            <span id="aiStatusTags" class="meter-tags"></span>
+            <span id="aiNameLabel" class="meter-name">可口可爱</span>
+          </div>
+          <div id="aiDrunkCells" class="meter-cells"></div>
+        </div>
+      </div>
+
+      <!-- 右上角：仅保留 4 枚极简功能图标 + 收纳式工具菜单 -->
+      <div class="hud-corner-right hud-interactive">
+        <button id="btnOpenLevels" class="nc-btn nc-btn-ghost nc-btn-sm" type="button" title="选择难度关卡">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <span>选关</span>
+        </button>
+        <button id="btnToggleLog" class="nc-icon-btn" type="button" title="酒桌战报记录" aria-label="酒桌战报">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        </button>
+        <button id="btnSound" class="nc-icon-btn" type="button" title="音效开关" aria-label="音效开关">
+          <svg id="icSoundOn" class="ic" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a9.5 9.5 0 010 14"/></svg>
+          <svg id="icSoundOff" class="ic" viewBox="0 0 24 24" style="display:none;"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg>
+        </button>
+        <button id="btnToggleUi" class="nc-icon-btn" type="button" title="隐藏所有界面（快捷键 H）" aria-label="隐藏所有界面">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <div class="menu-anchor">
+          <button id="btnSettingsMenu" class="nc-icon-btn" type="button" title="菜单与工具" aria-label="菜单与工具">
+            <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 01-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 01-4 0v-.1a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 01-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 010-4h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 012.8-2.8l.1.1a1.7 1.7 0 001.8.3h.1a1.7 1.7 0 001-1.5V3a2 2 0 014 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 012.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8v.1a1.7 1.7 0 001.5 1H21a2 2 0 010 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>
+          </button>
+
+          <!-- 收纳式暗夜菜单抽屉（图鉴 / 重开 / 角色调校 / 测试沙盒） -->
+          <div id="settingsPopover" class="settings-popover" style="display:none;">
+            <div class="pop-section-label">MENU // 对局功能</div>
+            <button id="btnGuide" class="pop-item" type="button">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+              <span>规则与 22 道具图鉴</span>
+            </button>
+            <button id="btnFullscreen" class="pop-item" type="button">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>
+              <span>全屏显示 / 退出全屏</span>
+            </button>
+            <button id="btnRestart" class="pop-item" type="button">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              <span>重新开局（本关）</span>
+            </button>
+            <div class="pop-divider"></div>
+            <div class="pop-section-label">AUDIO // 背景音乐与语音</div>
+            <div class="pop-audio-row">
+              <button id="btnToggleBgm" class="nc-btn nc-btn-cyan nc-btn-xs" type="button">音乐：开</button>
+              <input id="rngBgmVol" class="pop-vol-slider" type="range" min="0" max="100" step="1" value="28" aria-label="背景音乐音量" />
+              <span id="valBgmVol" class="pop-vol-val">28%</span>
+            </div>
+            <div class="pop-audio-row" style="margin-top:6px;">
+              <button id="btnToggleVoice" class="nc-btn nc-btn-cyan nc-btn-xs" type="button">语音：开</button>
+              <input id="rngVoiceVol" class="pop-vol-slider" type="range" min="0" max="100" step="1" value="88" aria-label="角色语音音量" />
+              <span id="valVoiceVol" class="pop-vol-val">88%</span>
+            </div>
+            <div class="pop-divider"></div>
+            <div class="pop-section-label">GRAPHICS // 画面性能档位</div>
+            <div class="pop-quality-row" id="qualitySegGroup" role="group" aria-label="画面性能档位">
+              <button class="pop-quality-btn is-active" type="button" data-quality="high" title="满血分辨率 + 1024 桌影 + 完整光影（默认）">高画质</button>
+              <button class="pop-quality-btn" type="button" data-quality="balanced" title="智能像素封顶 + 均衡镜面与 3D 阴影">均衡</button>
+              <button class="pop-quality-btn" type="button" data-quality="eco" title="低功耗高帧率模式，适合核显或手机长玩">流畅省电</button>
+            </div>
+            <div class="pop-divider"></div>
+            <div class="pop-section-label">ASSIST // 牌桌辅助</div>
+            <div class="pop-toggle-row">
+              <span class="pop-toggle-label">叫数辅助遥测</span>
+              <button id="btnToggleBidAssist" class="nc-btn nc-btn-cyan nc-btn-xs" type="button">开启</button>
+            </div>
+            <div id="studioMenuSection" style="display:none;">
+              <div class="pop-divider"></div>
+              <div class="pop-section-label">STUDIO // 调校与沙盒</div>
+              <button id="btnAvatarTuner" class="pop-item" type="button">
+                <svg class="ic" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+                <span>角色位姿与大小微调</span>
+              </button>
+              <button id="btnSandbox" class="pop-item" type="button">
+                <svg class="ic" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6.5L4.5 19a1.5 1.5 0 001.3 2.2h12.4a1.5 1.5 0 001.3-2.2L14 9.5V3"/></svg>
+                <span>规则与演出测试沙盒</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 中部空间：2077 风格轻盈浮空对白字幕 + 听声情报 + 悬浮战报 + 角色调校 -->
+    <div class="mid-hud">
+      <div id="barkBox" class="bark-box">
+        <div class="bark-header">
+          <span id="barkSpeaker" class="bark-speaker">KEKO</span>
+        </div>
+        <div id="barkToast" class="bark-text">
+          <span id="barkToastText">「……」</span><button id="barkVoiceInd" class="voice-speaker-ind" type="button" title="点击重听语音" aria-label="点击重听语音" style="display:none;">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <polygon class="vs-cone" points="3 9.2 7.2 9.2 11.8 5.2 11.8 18.8 7.2 14.8 3 14.8" />
+              <path class="vs-w1" d="M15.1 9.1a4.2 4.2 0 0 1 0 5.8" />
+              <path class="vs-w2" d="M18.1 6.3a8.2 8.2 0 0 1 0 11.4" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="listenToast" class="listen-toast" style="display:none;"></div>
+
+      <!-- 右侧赛博朋克 2077 风格悬浮实时战报（透明无重盒、微曲视差、切角徽章） -->
+      <aside id="miniLogPanel" class="mini-log-panel hud-interactive collapsed" aria-label="酒桌实时战报">
+        <div class="mini-log-meta">
+          <span class="mini-log-conn">FEED.LOG // <strong id="logFeedCode">H01</strong></span>
+          <div class="mini-log-meta-right">
+            <button id="btnCloseLog" class="mini-log-hide-btn" type="button" title="收起战报">HIDE</button>
+            <svg class="mini-log-node" viewBox="0 0 16 16" aria-hidden="true">
+              <circle cx="8" cy="8" r="6" />
+              <path d="M5 8h6M8 5v6" />
+            </svg>
+          </div>
+        </div>
+        <div id="battleLog" class="mini-log-list"></div>
+      </aside>
+
+      <!-- 左侧悬浮 Live2D 角色位姿与去白边微调面板（从设置菜单呼出） -->
+      <aside id="avatarTunerPanel" class="avatar-tuner-panel hud-interactive" style="display:none;">
+        <div class="tuner-head">
+          <span>KEKO // 位姿调校</span>
+          <button id="btnCloseAvatarTuner" class="nc-btn nc-btn-ghost nc-btn-xs" type="button">关闭</button>
+        </div>
+        <div class="tuner-row">
+          <label><span>缩放大小</span><strong id="valAvatarScale">1.45×</strong></label>
+          <input id="rngAvatarScale" type="range" min="0.60" max="1.90" step="0.01" value="1.45" />
+        </div>
+        <div class="tuner-row">
+          <label><span>上下高度 Y</span><strong id="valAvatarY">1.06</strong></label>
+          <input id="rngAvatarY" type="range" min="0.55" max="1.65" step="0.01" value="1.06" />
+        </div>
+        <div class="tuner-row">
+          <label><span>前后景深 Z</span><strong id="valAvatarZ">0.24</strong></label>
+          <input id="rngAvatarZ" type="range" min="-0.25" max="0.55" step="0.01" value="0.24" />
+        </div>
+        <div class="tuner-row">
+          <label><span>左右位置 X</span><strong id="valAvatarX">0.00</strong></label>
+          <input id="rngAvatarX" type="range" min="-0.80" max="0.80" step="0.01" value="0.00" />
+        </div>
+        <div class="tuner-row">
+          <label><span>边缘去白</span><strong id="valAvatarEdge">0.62</strong></label>
+          <input id="rngAvatarEdge" type="range" min="0.00" max="1.00" step="0.02" value="0.62" />
+        </div>
+        <div class="tuner-actions">
+          <button id="btnTunerTestDrink" class="nc-btn nc-btn-cyan nc-btn-xs" type="button">试喝验嘴位</button>
+          <button id="btnTunerCopy" class="nc-btn nc-btn-gold nc-btn-xs" type="button">复制参数</button>
+          <button id="btnTunerReset" class="nc-btn nc-btn-ghost nc-btn-xs" type="button">重置</button>
+        </div>
+        <div id="tunerCopyHint" class="tuner-hint">实时生效并自动保存；酒杯会跟随新嘴位对齐。</div>
+      </aside>
+    </div>
+
+    <!-- 底部悬浮横幅 + 硬朗低矮吧台叫数操作槽 -->
+    <footer class="bottom-hud">
+      <!-- 顺子彩蛋条 -->
+      <div id="straightBanner" class="float-banner straight-style hud-interactive" style="display:none;">
+        <span class="banner-tag">STRAIGHT</span>
+        <span><strong>起手顺子特权</strong> — 请选择奖励</span>
+        <div class="banner-btn-row">
+          <button class="nc-btn nc-btn-gold nc-btn-sm" id="btnStraightReroll" type="button">免费重摇</button>
+          <button class="nc-btn nc-btn-cyan nc-btn-sm" id="btnStraightItem" type="button">额外领 1 道具</button>
+          <button class="nc-btn nc-btn-ghost nc-btn-sm" id="btnStraightKeep" type="button">保留手牌</button>
+        </div>
+      </div>
+
+      <!-- 3D 道具点选目标引导条 -->
+      <div id="targetPromptBanner" class="float-banner hud-interactive" style="display:none;">
+        <span class="banner-tag is-cyan">TARGET</span>
+        <span id="targetPromptText">请在 3D 桌面上点击高亮目标</span>
+        <div id="targetPromptButtons" class="banner-btn-row"></div>
+      </div>
+
+      <!-- 开盅结算 / 大局胜负浮空横幅 -->
+      <div id="revealBanner" class="float-banner reveal-style hud-interactive" style="display:none;">
+        <div id="revealHeadline" class="reveal-headline"></div>
+        <div id="revealDetail" class="reveal-detail"></div>
+        <div id="revealActions" class="banner-btn-row"></div>
+      </div>
+
+      <!-- 开盅逐颗点亮实时计数徽章（位于牌桌前缘，绝不遮挡可口可爱面部） -->
+      <div id="showdownCounter" class="showdown-counter" aria-hidden="true">
+        <span class="sc-tag" id="scTag">COUNT</span>
+        <span class="sc-ratio"><strong id="scCur">0</strong><span class="sc-slash">/</span><span id="scTarget">0</span></span>
+        <span class="sc-face" id="scFace">5 点</span>
+        <span class="sc-verdict" id="scVerdict"></span>
+      </div>
+
+      <!-- 2077 切角高光特写横幅（99 绝杀 / 反转弹杯 / 紫外灯抓现行与防伪反杀 / 豹子暴击） -->
+      <div id="highlightCutin" class="highlight-cutin" aria-hidden="true">
+        <div class="hc-frame">
+          <div class="hc-scan" aria-hidden="true"></div>
+          <div class="hc-lead" id="hcLead"></div>
+          <div class="hc-body">
+            <div class="hc-kicker" id="hcKicker"></div>
+            <div class="hc-title" id="hcTitle"></div>
+            <div class="hc-sub" id="hcSub"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 新手教学步进提示条（仅教学模式展示，位于牌桌底部操作栏上方，支持随时跳过） -->
+      <div id="tutorialCoachBar" class="tutorial-coach-bar hud-interactive" style="display:none;">
+        <span id="tutStepTag" class="tut-step-tag">TUTORIAL 01 / 03</span>
+        <span id="tutCoachText" class="tut-coach-text"></span>
+        <button id="btnTutNext" class="nc-btn nc-btn-gold nc-btn-xs tut-next-btn" type="button" style="display:none;">下一条 →</button>
+        <button id="btnSkipTutorial" class="nc-btn nc-btn-ghost nc-btn-xs tut-skip-btn" type="button">跳过教学 →</button>
+      </div>
+
+      <!-- 叫数辅助遥测条（仅己方回合显示：总骰数 + 当前选中点数己方符合颗数） -->
+      <div id="bidMatchHint" class="bid-match-hint" style="display:none;" aria-live="polite"></div>
+
+      <!-- 叫数与开骰硬切角吧台操作槽 -->
+      <div class="bid-dock hud-interactive" id="bidDock">
+        <div class="bid-mode-switch">
+          <button class="tab-btn active" id="tabNormal" type="button">常规 1-6</button>
+          <button class="tab-btn tab-forbidden" id="tabForbidden" type="button">违禁 7-99</button>
+        </div>
+
+        <div class="bid-divider" aria-hidden="true"></div>
+
+        <!-- 常规选择器 -->
+        <div id="normalPickerArea" class="bid-picker-area">
+          <div class="stepper">
+            <button id="btnNormCountMinus" type="button">−</button>
+            <span id="normCountVal">2 个</span>
+            <button id="btnNormCountPlus" type="button">+</button>
+          </div>
+          <div class="face-buttons" id="normalFaceButtons"></div>
+        </div>
+
+        <!-- 违禁选择器 -->
+        <div id="forbiddenPickerArea" class="bid-picker-area" style="display:none;">
+          <div class="stepper">
+            <button id="btnForbCountMinus" type="button">−</button>
+            <span id="forbCountVal">1 个</span>
+            <button id="btnForbCountPlus" type="button">+</button>
+          </div>
+          <div class="stepper stepper-forb">
+            <button id="btnForbFaceMinus" type="button">−</button>
+            <span id="forbFaceVal">7 点</span>
+            <button id="btnForbFacePlus" type="button">+</button>
+          </div>
+          <input type="range" id="forbFaceSlider" class="forb-slider" min="7" max="99" value="7" />
+        </div>
+
+        <div class="quick-chips" id="quickBidChips"></div>
+
+        <div class="bid-divider" aria-hidden="true"></div>
+
+        <div class="bid-cta-group">
+          <button class="nc-btn nc-btn-gold cta-main" id="btnPlaceBid" type="button">叫数</button>
+          <button class="nc-btn nc-btn-crimson cta-challenge" id="btnChallenge" type="button">掀盖喊开</button>
+        </div>
+        <span id="bidErrorHint" class="bid-error-hint"></span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 弹窗 1：规则与 22 道具图鉴 -->
+  <div class="modal-backdrop" id="guideModal">
+    <div class="nc-panel modal-box">
+      <div class="modal-header">
+        <div>
+          <div class="nc-kicker">MANUAL // RULES &amp; 22 ITEMS</div>
+          <h2>玩法规则指南与 22 种道具图鉴</h2>
+        </div>
+        <button class="nc-btn nc-btn-ghost nc-btn-sm" id="btnCloseGuide" type="button">关闭</button>
+      </div>
+
+      <div class="guide-section">
+        <h3>01 // 大话骰基础规则（新手必看）</h3>
+        <div class="guide-steps-grid">
+          <div class="guide-step-card">
+            <span class="guide-step-no">STEP 01</span>
+            <div class="guide-step-title">暗摇 5 颗骰子</div>
+            <p class="guide-step-desc">每小局双方各摇 5 颗骰子，只能看到自己的点数，猜的是<strong>两人加起来</strong>的总数。</p>
+          </div>
+          <div class="guide-step-card">
+            <span class="guide-step-no">STEP 02</span>
+            <div class="guide-step-title">轮流叫数 / 出千</div>
+            <p class="guide-step-desc">轮到你时可先用道具，再叫出更大的「X 个 Y 点」；不信对方则直接<strong>掀盖喊开</strong>。</p>
+          </div>
+          <div class="guide-step-card">
+            <span class="guide-step-no">STEP 03</span>
+            <div class="guide-step-title">开盅结算喝酒</div>
+            <p class="guide-step-desc">猜错的一方喝下桌中赌注酒。谁先把对方灌满顶栏醉酒槽，谁赢下本关。</p>
+          </div>
+        </div>
+        <ul>
+          <li><strong>叫数与递增</strong>：格式为「<strong>X 个 Y 点</strong>」（如 <code>3 个 5</code> = 猜双方合起来至少有 3 颗 5 点），先手至少叫 <code>2</code> 个。后续每次叫数必须更大——<strong>增加数量</strong>（如 <code>3 个 5</code> → <code>4 个 2</code>），或<strong>同数量提高点数</strong>（大小顺序：<code>2 &lt; 3 &lt; 4 &lt; 5 &lt; 6 &lt; 1</code>）。</li>
+          <li><strong>开盅判胜负</strong>：点「<strong>掀盖喊开</strong>」后亮出双方全部骰子清点数量——实际数量 <strong>≥ 叫数</strong> 则对方没吹牛（<strong>喊开者输</strong>）；实际数量 <strong>&lt; 叫数</strong> 则对方吹牛露馅（<strong>叫数者输</strong>）。</li>
+          <li><strong>【飞】与【斋】（1 点规则）</strong>：开局默认为<strong>【飞】</strong>，红 <code>1</code> 点是万能百搭，结算时自动计入你叫的任意点数（<code>2~6</code>）；一旦本小局<strong>有人叫过 1 点</strong>（或用了「冰块锁斋令」），立刻进入<strong>【斋】</strong>，<code>1</code> 点不再百搭，只算 1 点本身。</li>
+          <li><strong>顺子与豹子奖励</strong>：起手摇出顺子（<code>1-2-3-4-5</code> 或 <code>2-3-4-5-6</code>）可免费选「重摇 / 领 1 件道具 / 保留」；开盅赢家若手中全是目标点数（含百搭）构成<strong>豹子</strong>，输家额外 <strong>+1 格酒</strong>。</li>
+        </ul>
+        <div class="guide-callout">
+          <strong>实战举例</strong>：当前【飞】模式，可口叫 <code>4 个 5</code>，你不信点「掀盖喊开」。亮骰后你有 1 颗 5 + 1 颗百搭 1（算 2 个），她有 1 颗 5（共 3 个 &lt; 4），她吹牛露馅，由她喝酒！
+        </div>
+      </div>
+
+      <div class="guide-section">
+        <h3>02 // 违禁神仙域（7–99 点）与反制</h3>
+        <ul>
+          <li><strong>升维叫数</strong>：用造点道具把骰子改到 <code>7~99</code> 点后，可切换「违禁 7-99」叫数（<strong>1 个即可起叫</strong>）。进入违禁域后无法退回 <code>1~6</code>，且 <code>1</code> 点不再百搭。</li>
+          <li><strong>大小与暴击</strong>：违禁域<strong>面值优先</strong>（例：<code>1 个 8</code> &gt; <code>5 个 7</code>），同面值再比数量；封顶 <code>99</code> 点，叫出 <code>99</code> 点成立时额外 <strong>+1 格暴击酒伤</strong>。</li>
+          <li><strong>查假与防伪</strong>：「查假紫外灯」可抓未贴膜的违禁骰并罚对方 1 格酒流局重开（自己盅内藏有未贴膜违禁骰时不可使用，需先贴膜避检）；「高仿防伪贴膜」可骗过紫外灯反罚对方，并抵挡 1 次铁锤或偷天换日。</li>
+        </ul>
+      </div>
+
+      <div class="guide-section">
+        <h3>03 // 桌面操作与快捷键</h3>
+        <ul>
+          <li><strong>使用道具</strong>：桌面左右 6 格托盘为你的道具（T1 冰青 / T2 琥珀金 / T3 绯紫）。电脑悬停看说明、左键点击使用；手机点选后点击说明卡上的「立即使用」。</li>
+          <li><strong>点选目标</strong>：使用需指定目标的道具时，直接点击桌面上亮起青环的骰子或对手道具即可。</li>
+          <li><strong>快捷键</strong>：<code>1</code> 对弈视角 / <code>2</code> 俯视桌面 / <code>3</code> 酒吧全景 / <code>H</code> 隐藏界面 / <code>Esc</code> 取消目标选择。</li>
+        </ul>
+      </div>
+
+      <div class="guide-section">
+        <h3>04 // 全 22 种道具图鉴</h3>
+        <div class="catalog-grid" id="guideCatalogGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 2：规则与 3D 演出测试沙盒（开发调试） -->
+  <div class="modal-backdrop" id="sandboxModal">
+    <div class="nc-panel modal-box">
+      <div class="modal-header">
+        <div>
+          <div class="nc-kicker">DEV SANDBOX // PLAYTEST TOOLS</div>
+          <h2>规则与 3D 演出测试沙盒</h2>
+        </div>
+        <button class="nc-btn nc-btn-ghost nc-btn-sm" id="btnCloseSandbox" type="button">关闭</button>
+      </div>
+      <div class="sandbox-presets">
+        <button class="nc-btn nc-btn-gold nc-btn-xs" id="btnToggleGodView" type="button">上帝透视：关</button>
+        <button class="nc-btn nc-btn-crimson nc-btn-xs" id="btnPreset99" type="button">发我「99 绝杀+防伪+黑手」</button>
+        <button class="nc-btn nc-btn-cyan nc-btn-xs" id="btnPresetCounter" type="button">发我「反老千拆弹+反转杯」</button>
+        <button class="nc-btn nc-btn-ghost nc-btn-xs" id="btnPresetAiCounter" type="button">给 AI 发「紫外灯+铁锤+黑手」</button>
+        <button class="nc-btn nc-btn-ghost nc-btn-xs" id="btnDemoDrinkPlayer" type="button">试播：我仰头喝酒</button>
+        <button class="nc-btn nc-btn-ghost nc-btn-xs" id="btnDemoDrinkAi" type="button">试播：对手仰头喝酒</button>
+        <button class="nc-btn nc-btn-ghost nc-btn-xs" id="btnCycleDrunkDemo" type="button">我方醉态预览：跟随牌局</button>
+        <button class="nc-btn nc-btn-crimson nc-btn-xs" id="btnDemoBlackout" type="button">试播：两眼一黑倒地</button>
+        <button class="nc-btn nc-btn-ghost nc-btn-xs" id="btnCycleAiDrunkDemo" type="button">可口醉态预览：跟随牌局</button>
+        <button class="nc-btn nc-btn-ghost nc-btn-xs" id="btnDemoAiExpr" type="button">试播：可口表情+说话</button>
+        <button class="nc-btn nc-btn-crimson nc-btn-xs" id="btnDemoAiDefeat" type="button">试播：可口喝趴倒下</button>
+        <button class="nc-btn nc-btn-gold nc-btn-xs" id="btnDemoLv5FirstWin" type="button">试播：难度5首胜「继续」</button>
+        <button class="nc-btn nc-btn-crimson nc-btn-xs" id="btnDemoEndingCg" type="button">试播：真结局 CG 剧情</button>
+        <button class="nc-btn nc-btn-cyan nc-btn-xs" id="btnDemoReceiptShowcase" type="button">预览：卡座留影 / 结账小票</button>
+        <button class="nc-btn nc-btn-gold nc-btn-xs" id="btnDemoCutin99Forge" type="button">试播：99 骰铸成加冕</button>
+        <button class="nc-btn nc-btn-crimson nc-btn-xs" id="btnDemoCutin99" type="button">试播：99 绝杀特写</button>
+        <button class="nc-btn nc-btn-gold nc-btn-xs" id="btnDemoCutinReverse" type="button">试播：反转弹杯反杀</button>
+        <button class="nc-btn nc-btn-crimson nc-btn-xs" id="btnDemoCutinUvCaught" type="button">试播：紫外灯抓现行</button>
+        <button class="nc-btn nc-btn-cyan nc-btn-xs" id="btnDemoCutinUvVerified" type="button">试播：防伪贴膜反杀</button>
+        <button class="nc-btn nc-btn-gold nc-btn-xs" id="btnDemoCutinShowdown" type="button">试播：逐颗清点+豹子</button>
+        <button class="nc-btn nc-btn-crimson nc-btn-xs" id="btnDemoBgmOverdrive" type="button">试听：违禁域高燃 BGM</button>
+        <button class="nc-btn nc-btn-gold nc-btn-xs" id="btnDebugUnlockAll" type="button">解锁全部 5 关（调试）</button>
+        <button class="nc-btn nc-btn-gold nc-btn-xs" id="btnDebugUnlockCoasters" type="button">解锁全部 10 枚杯垫（调试）</button>
+        <button class="nc-btn nc-btn-cyan nc-btn-xs" id="btnDebugUnlockVoices" type="button">解锁全部 351 句语音（调试）</button>
+        <button class="nc-btn nc-btn-crimson nc-btn-xs" id="btnDemoStartEndless" type="button">试玩：午夜无尽连胜场</button>
+        <button class="nc-btn nc-btn-gold nc-btn-xs" id="btnDemoEndlessDraft" type="button">试播：无尽休整与秘技三选一</button>
+        <button class="nc-btn nc-btn-ghost nc-btn-xs" id="btnDebugResetProfile" type="button">重置昵称与通关进度</button>
+        <button class="nc-btn nc-btn-ghost nc-btn-xs" id="btnClearMyItems" type="button">清空我的托盘</button>
+      </div>
+      <div class="sandbox-grid" id="sandboxItemGrid"></div>
+    </div>
+  </div>
+
+  <!-- 弹窗 3：2077 赛博酒馆「午夜结账酒单」高清战绩海报预览与分享 -->
+  <div class="modal-backdrop receipt-modal-backdrop" id="receiptModal">
+    <div class="nc-panel receipt-modal-box">
+      <div class="nc-corner-accent" aria-hidden="true"></div>
+      <div class="receipt-modal-head">
+        <div>
+          <div class="nc-kicker">NOCTURNE VIP TAB // 午夜酒桌留念</div>
+          <h2 class="receipt-modal-title">本局留影与结账单</h2>
+        </div>
+        <button id="btnCloseReceipt" class="nc-btn nc-btn-ghost nc-btn-xs" type="button">关闭</button>
+      </div>
+      <div class="receipt-modal-body">
+        <div class="receipt-preview-stage">
+          <img id="receiptPreviewImg" class="receipt-preview-img" alt="酒时九点醉 午夜结账酒单海报" />
+        </div>
+        <div class="receipt-side-controls">
+          <div id="receiptStyleTabs" class="receipt-style-tabs" role="tablist" aria-label="切换海报版式">
+            <button class="receipt-style-btn is-active" data-receipt-style="magazine" type="button" role="tab" aria-selected="true">卡座留影</button>
+            <button class="receipt-style-btn" data-receipt-style="thermal" type="button" role="tab" aria-selected="false">结账小票</button>
+          </div>
+          <div id="receiptActionToast" class="receipt-action-toast">高清酒单海报已就绪 · 支持一键保存或长按图片保存</div>
+          <div class="receipt-modal-actions">
+            <button id="btnDownloadReceipt" class="nc-btn nc-btn-gold" type="button">保存高清酒单图片</button>
+            <button id="btnCopyReceiptText" class="nc-btn nc-btn-cyan" type="button">复制战绩文案</button>
+          </div>
+          <button id="btnOpenRawReceipt" class="receipt-raw-link" type="button">手机无法保存？点此打开纯净原图长按存相册 ↗</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
